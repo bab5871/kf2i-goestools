@@ -157,11 +157,7 @@ void Monitor::loop() {
 }
 
 void Monitor::process(const std::string& json) {
-  std::string error;
   auto data = json::parse(json);
-  if (!error.empty()) {
-    throw new std::runtime_error(error);
-  }
 
   // Accumulate statsd compatible payload
   std::stringstream statsd;
